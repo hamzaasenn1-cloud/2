@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCENT / SIGNAL — the breathing pavilion</title>
+<meta name="description" content="Scent Experiment Lab as a utopian WebXR garden on the Datça peninsula: scent made visible and audible, harvest drops, compose a blend, diffuse it.">
+<meta name="theme-color" content="#1E0E18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231E0E18%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2214%22 fill=%22%23E0569B%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/core.css?v=1">
+<style>:root{--amb:#E0569B;--navy:#1E0E18} #intro{background:radial-gradient(120% 90% at 80% 0%,rgba(224,86,155,.2),transparent 60%),linear-gradient(180deg,rgba(14,19,29,.45),rgba(14,19,29,.96) 62%)} #intro .meta b{border-bottom-color:#E0569B} </style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-mode="model">
+<canvas id="c"></canvas>
+<section id="intro">
+  <div class="in">
+    <div class="meta">Experimental Workshop · Scent Experiment Lab · Datça 36.74° N<br>Place → plant → scent, as a walkable garden · <b>Hamza Şen</b></div>
+    <h1>SCENT / SIGNAL<em>.</em></h1>
+    <p class="sub">Breathing pavilion · model 1:70 · walk 1:1</p>
+    <p class="lead">Scent is invisible, so this garden makes it visible and audible. Eight Datça plants release coloured plumes that ride the meltem. Each one also has its own tone, so you hear what is around you. Harvest drops into the Still, compose a two- or three-oil blend, and let the pavilion breathe it out across the terraces.</p>
+    <div class="go">
+      <button class="big vr-only" id="b-vr" hidden><b>Enter VR</b><small>Meta Quest 3 · hand tracking</small></button>
+      <button class="big" id="b-start-hands"><b>Start · webcam hands</b><small>desktop · pinch, palm, fist</small></button>
+      <button class="big ghost" id="b-start-mouse"><b>Start · mouse &amp; keyboard</b><small>click · drag · WASD</small></button>
+    </div>
+    <div class="go small">
+      <button class="pill" id="b-mic0">🎙 Enable microphone (optional)</button>
+      <span id="vr-status">Checking for a VR headset…</span>
+    </div>
+    <div class="cols"><div><span>00</span><b>Place</b>sun, wind, terraces: the factors made visible</div><div><span>01</span><b>Single</b>eight plants, each with a profile and a tone</div><div><span>02–03</span><b>Pair · triple</b>harvest drops, read the radar, compare blends</div><div><span>04</span><b>Export</b>the recipe as JSON, same fields as the lab</div></div>
+    <p class="fine">Plant profiles are illustrative; ratings are subjective perceptions, not measured or therapeutic effects. Drops are virtual. Quest 3: open this page in Meta Quest Browser (enable the microphone first if you want to use it), then press <i>Enter VR</i>; hands: Settings → Movement tracking → Hand tracking. Camera and microphone are analysed on this device only — nothing is recorded or uploaded.</p>
+  </div>
+</section>
+<div id="hud">
+  <div id="tl"><div id="mode">MODEL · 1:70</div><div id="where"></div><div id="mic"><span>VOICE</span><i><em id="micbar"></em></i><b id="micdb">—</b></div></div>
+  <div id="live"></div>
+  <nav id="ctrl">
+    <button data-act="map"><b>Walk 1:1</b><small>M</small></button>
+    <button data-act="diffuse"><b>Diffuse blend</b><small>J</small></button>
+    <button data-act="undo"><b>Undo drop</b><small>U</small></button>
+    <button data-act="reset"><b>Reset blend</b><small>R</small></button>
+    <button data-act="export"><b>Export JSON</b><small>recipe</small></button>
+    <button data-act="sun"><b>Sun</b><small>K · cycle</small></button>
+    <button data-act="wind"><b>Wind</b><small>L · cycle</small></button>
+    <button data-act="smap"><b>Scent map</b><small>P</small></button>
+    <button data-act="voice"><b>Hold: voice</b><small>V</small></button>
+    <button data-act="mic"><b>Mic</b><small>level only</small></button>
+    <button data-act="hands"><b>Webcam hands</b><small>MediaPipe</small></button>
+    <button data-act="guide"><b>Guide voice</b><small>narration</small></button>
+    <button data-act="vr" class="vr-only" hidden><b>Enter VR</b><small>Quest</small></button>
+    <button data-act="help"><b>?</b><small>H</small></button>
+  </nav>
+  <div id="camwrap"><canvas id="prev" width="224" height="168"></canvas><video id="vid" playsinline muted></video><div id="gest">—</div>
+    <ul><li><b>Pinch</b> click · enter</li><li><b>Pinch + move</b> look</li><li><b>Open palm</b> walk / steer</li><li><b>Fist 1 s</b> model ↔ walk</li></ul></div>
+  <div id="cursor"><i></i></div>
+  <div id="toast"></div>
+</div>
+<div id="help"><div class="card">
+  <button data-close class="x">×</button>
+  <h3>SCENT / SIGNAL — how to explore</h3>
+  <div class="hg">
+    <div><h4>The idea</h4><p>The Scent Lab asks to record plants, compose two- and three-plant blends, evaluate them on five axes and export the experiment. Here the method becomes architecture. The garden shows how place shapes scent: sun and heat raise the plumes, the wind carries them, and the terraces stand for elevation. The pavilion is an instrument that breathes a blend out into the landscape. Because a headset cannot smell, perception is translated: you see the colour and hear the plant.</p></div>
+    <div><h4>Try</h4><p>Walk the terraces and listen: the drone changes with the plants around you. Pinch (or click) the glowing sample above a bed to send a drop to the Still (keys 1–8). Build a pair, then a triple, and read the radar and the character tags. Press <b>Diffuse</b> and switch on the <b>Scent map</b> to see which scent claims which part of the garden. Change <b>Sun</b> (morning / noon / evening) and <b>Wind</b> (calm / meltem / strong) and compare.</p></div>
+    <div><h4>Mouse &amp; keyboard</h4><p><b>Click</b> the model to step in at 1:1 · <b>drag</b> to look · <b>WASD / arrows</b> walk · <b>Shift</b> run · <b>click the floor</b> to teleport · <b>wheel</b> zoom the model · <b>M</b> model ↔ walk · <b>V</b> hold = your voice · <b>F</b> fullscreen · <b>1–8</b> harvest a drop from each plant · <b>J</b> diffuse · <b>U</b> undo · <b>R</b> reset · <b>K</b> sun · <b>L</b> wind · <b>P</b> scent map</p></div>
+    <div><h4>Webcam hands · Quest 3</h4><p><b>Webcam:</b> pinch = click, pinch + move = look, open palm = walk and steer, fist for 1 s = model ↔ walk. <b>Quest:</b> point and pinch (or trigger) to press, teleport and step in; <b>left palm up</b> = menu; you can also touch a glowing sample with your finger; controllers: left stick move, right stick snap-turn, <b>A</b> hold = voice, <b>B/Y</b> model ↔ walk.</p></div>
+  </div>
+  <p class="fine">Built for the Experimental Workshop brief “Scent / Signal — Scent Experiment Lab” (Datça, Sage Botanics). Plant data are illustrative, not GC–MS results. Static site: three.js (CDN), MediaPipe Tasks Vision (CDN), WebXR. No backend.</p>
+</div></div>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
